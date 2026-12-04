@@ -1,0 +1,16 @@
+======================================================================
+RELATÓRIO - ANIMAIS ANIVERSARIANTES DE MARÇO
+Gerado em: 26/11/2026 19:34
+======================================================================
+
+Animal: Rex
+  Cliente : Maria Silva
+  Telefone: (12) 99111-2222
+  Nascimento: 05/03/2020
+
+Animal: Thor
+  Cliente : Ana Souza
+  Telefone: (12) 98888-7777
+  Nascimento: 20/03/2021
+
+Total de aniversariantes: 2

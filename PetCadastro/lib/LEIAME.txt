@@ -1,0 +1,4 @@
+Drivers JDBC usados pelo sistema.
+- mariadb-java-client-2.7.6.jar : driver alternativo (LGPL), já incluído; funciona com MySQL e MariaDB.
+- mysql-connector-j-8.4.0.jar   : driver OFICIAL do MySQL. O rodar.sh baixa este arquivo automaticamente
+  (uma vez) quando há internet; se ele existir aqui, o sistema o usa no lugar do alternativo.

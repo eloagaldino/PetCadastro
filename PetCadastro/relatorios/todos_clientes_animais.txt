@@ -1,0 +1,20 @@
+======================================================================
+RELATÓRIO - TODOS OS CLIENTES E SEUS ANIMAIS
+Gerado em: 03/12/2026 23:58
+======================================================================
+
+Cliente: Ana Souza  |  CPF: 390.533.447-05
+    - Animal: Luna  |  Raça: Vira-lata  |  Nascimento: 10/01/2023
+    - Animal: Thor  |  Raça: Vira-lata  |  Nascimento: 20/03/2021
+
+Cliente: Eloa  |  CPF: 138.071.559-88
+    (nenhum animal cadastrado)
+
+Cliente: João Pereira  |  CPF: 111.444.777-35
+    - Animal: Mimi  |  Raça: Siames  |  Nascimento: 02/11/2019
+
+Cliente: Maria Silva  |  CPF: 529.982.247-25
+    - Animal: Mel  |  Raça: Poodle  |  Nascimento: 18/07/2022
+    - Animal: Rex  |  Raça: Labrador  |  Nascimento: 05/03/2020
+
+Total de clientes: 4

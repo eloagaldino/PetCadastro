@@ -1,0 +1,16 @@
+======================================================================
+RELATÓRIO - CLIENTES ANIVERSARIANTES DE MARÇO
+Gerado em: 26/11/2026 19:34
+======================================================================
+
+Nome      : Maria Silva
+  CPF       : 529.982.247-25
+  Nascimento: 12/03/1985
+  Telefone  : (12) 99111-2222
+
+Nome      : Ana Souza
+  CPF       : 390.533.447-05
+  Nascimento: 30/03/1978
+  Telefone  : (12) 98888-7777
+
+Total de aniversariantes: 2

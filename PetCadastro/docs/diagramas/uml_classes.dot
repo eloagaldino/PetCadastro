@@ -1,0 +1,51 @@
+digraph uml {
+ graph [rankdir=TB, fontname="Helvetica", labelloc=t, fontsize=20, label="Diagrama de Classes UML", pad=0.4, nodesep=0.35, ranksep=0.9, compound=true];
+ node [shape=plain, fontname="Helvetica", fontsize=10];
+ edge [fontname="Helvetica", fontsize=9];
+ subgraph cluster_modelo { label="pacote modelo"; style="rounded,filled"; fillcolor="#ebf8ff"; color="#2b6cb0"; fontsize=13;
+Cliente [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#bee3f8"><B>Cliente</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-id: int</TD></TR><TR><TD ALIGN="LEFT">-nome: String</TD></TR><TR><TD ALIGN="LEFT">-cpf: String</TD></TR><TR><TD ALIGN="LEFT">-dataNascimento: LocalDate</TD></TR><TR><TD ALIGN="LEFT">-telefone: String</TD></TR><TR><TD ALIGN="LEFT">-endereco: String</TD></TR><TR><TD ALIGN="LEFT">-bairro: String</TD></TR><TR><TD ALIGN="LEFT">-cidade: String</TD></TR><TR><TD ALIGN="LEFT">-estado: String</TD></TR><TR><TD ALIGN="LEFT">-cep: String</TD></TR><TR><TD ALIGN="LEFT">-status: boolean</TD></TR><TR><TD ALIGN="LEFT">-dataUltimaAlteracao: LocalDateTime</TD></TR><HR/><TR><TD ALIGN="LEFT">+validar(): void</TD></TR><TR><TD ALIGN="LEFT">+getters/setters()</TD></TR><TR><TD ALIGN="LEFT">+toString(): String</TD></TR></TABLE>>];
+Raca [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#bee3f8"><B>Raca</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-id: int</TD></TR><TR><TD ALIGN="LEFT">-nome: String</TD></TR><TR><TD ALIGN="LEFT">-tipoAnimal: String</TD></TR><TR><TD ALIGN="LEFT">-status: boolean</TD></TR><TR><TD ALIGN="LEFT">-dataUltimaAlteracao: LocalDateTime</TD></TR><HR/><TR><TD ALIGN="LEFT">+validar(): void</TD></TR><TR><TD ALIGN="LEFT">+getters/setters()</TD></TR><TR><TD ALIGN="LEFT">+toString(): String</TD></TR></TABLE>>];
+Animal [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#bee3f8"><B>Animal</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-id: int</TD></TR><TR><TD ALIGN="LEFT">-nome: String</TD></TR><TR><TD ALIGN="LEFT">-dataNascimento: LocalDate</TD></TR><TR><TD ALIGN="LEFT">-sexo: char</TD></TR><TR><TD ALIGN="LEFT">-cor: String</TD></TR><TR><TD ALIGN="LEFT">-observacoes: String</TD></TR><TR><TD ALIGN="LEFT">-cliente: Cliente</TD></TR><TR><TD ALIGN="LEFT">-raca: Raca</TD></TR><TR><TD ALIGN="LEFT">-status: boolean</TD></TR><TR><TD ALIGN="LEFT">-dataUltimaAlteracao: LocalDateTime</TD></TR><HR/><TR><TD ALIGN="LEFT">+validar(): void</TD></TR><TR><TD ALIGN="LEFT">+getIdade(): String</TD></TR><TR><TD ALIGN="LEFT">+getters/setters()</TD></TR></TABLE>>];
+ValidadorCPF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#bee3f8"><B>ValidadorCPF</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT">+isValido(cpf): boolean</TD></TR><TR><TD ALIGN="LEFT">+somenteDigitos(cpf): String</TD></TR><TR><TD ALIGN="LEFT">+formatar(cpf): String</TD></TR></TABLE>>];
+ }
+ subgraph cluster_factory { label="pacote factory"; style="rounded,filled"; fillcolor="#f0fff4"; color="#2f855a"; fontsize=13;
+ConnectionFactory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#c6f6d5"><B>ConnectionFactory</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-URL: String</TD></TR><TR><TD ALIGN="LEFT">-USER: String</TD></TR><TR><TD ALIGN="LEFT">-PASS: String</TD></TR><HR/><TR><TD ALIGN="LEFT">+getConnection(): Connection</TD></TR></TABLE>>];
+ }
+ subgraph cluster_dao { label="pacote dao"; style="rounded,filled"; fillcolor="#fffaf0"; color="#c05621"; fontsize=13;
+ClienteDAO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#feebc8"><B>ClienteDAO</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT">+inserir(c: Cliente)</TD></TR><TR><TD ALIGN="LEFT">+alterar(c: Cliente)</TD></TR><TR><TD ALIGN="LEFT">+alterarStatus(id, ativo)</TD></TR><TR><TD ALIGN="LEFT">+listar(incluirInativos): List</TD></TR><TR><TD ALIGN="LEFT">+existeCpf(cpf, ignorarId): boolean</TD></TR></TABLE>>];
+RacaDAO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#feebc8"><B>RacaDAO</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT">+inserir(r: Raca)</TD></TR><TR><TD ALIGN="LEFT">+alterar(r: Raca)</TD></TR><TR><TD ALIGN="LEFT">+alterarStatus(id, ativo)</TD></TR><TR><TD ALIGN="LEFT">+listar(incluirInativos): List</TD></TR><TR><TD ALIGN="LEFT">+existeRaca(nome, tipo, ignorarId): boolean</TD></TR></TABLE>>];
+AnimalDAO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#feebc8"><B>AnimalDAO</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT">+inserir(a: Animal)</TD></TR><TR><TD ALIGN="LEFT">+alterar(a: Animal)</TD></TR><TR><TD ALIGN="LEFT">+alterarStatus(id, ativo)</TD></TR><TR><TD ALIGN="LEFT">+listar(incluirInativos): List</TD></TR><TR><TD ALIGN="LEFT">+consultarPorCliente(nome, cpf, inativos): List</TD></TR></TABLE>>];
+RelatorioDAO [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#feebc8"><B>RelatorioDAO</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT">+gerarTodosClientesEAnimais(arq): Path</TD></TR><TR><TD ALIGN="LEFT">+gerarAnimaisAniversariantes(mes, arq): Path</TD></TR><TR><TD ALIGN="LEFT">+gerarClientesAniversariantes(mes, arq): Path</TD></TR></TABLE>>];
+ }
+ subgraph cluster_gui { label="pacote gui"; style="rounded,filled"; fillcolor="#faf5ff"; color="#6b46c1"; fontsize=13;
+MainFrame [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#e9d8fd"><FONT POINT-SIZE="9">«JFrame»</FONT><BR/><B>MainFrame</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-abas: JTabbedPane</TD></TR><HR/><TR><TD ALIGN="LEFT">+main(args): void</TD></TR></TABLE>>];
+ClientePanel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#e9d8fd"><FONT POINT-SIZE="9">«JPanel»</FONT><BR/><B>ClientePanel</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-dao: ClienteDAO</TD></TR><HR/><TR><TD ALIGN="LEFT">-salvar()</TD></TR><TR><TD ALIGN="LEFT">-alternarStatus()</TD></TR><TR><TD ALIGN="LEFT">+recarregar()</TD></TR></TABLE>>];
+RacaPanel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#e9d8fd"><FONT POINT-SIZE="9">«JPanel»</FONT><BR/><B>RacaPanel</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-dao: RacaDAO</TD></TR><HR/><TR><TD ALIGN="LEFT">-salvar()</TD></TR><TR><TD ALIGN="LEFT">-alternarStatus()</TD></TR><TR><TD ALIGN="LEFT">+recarregar()</TD></TR></TABLE>>];
+AnimalPanel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#e9d8fd"><FONT POINT-SIZE="9">«JPanel»</FONT><BR/><B>AnimalPanel</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-dao: AnimalDAO</TD></TR><HR/><TR><TD ALIGN="LEFT">-salvar()</TD></TR><TR><TD ALIGN="LEFT">-alternarStatus()</TD></TR><TR><TD ALIGN="LEFT">+recarregar()</TD></TR></TABLE>>];
+ConsultaPanel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#e9d8fd"><FONT POINT-SIZE="9">«JPanel»</FONT><BR/><B>ConsultaPanel</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-dao: AnimalDAO</TD></TR><HR/><TR><TD ALIGN="LEFT">+consultar()</TD></TR></TABLE>>];
+RelatorioPanel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#e9d8fd"><FONT POINT-SIZE="9">«JPanel»</FONT><BR/><B>RelatorioPanel</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-dao: RelatorioDAO</TD></TR><HR/><TR><TD ALIGN="LEFT">-gerar(g: Geracao)</TD></TR></TABLE>>];
+ }
+ edge [arrowhead=open];
+ Animal -> Cliente [label="cliente  1", headlabel="1", taillabel="*", arrowhead=vee];
+ Animal -> Raca [label="raca", headlabel="1", taillabel="*", arrowhead=vee];
+ Cliente -> ValidadorCPF [style=dashed, label="«usa»"];
+ ClienteDAO -> Cliente [style=dashed, label="«usa»"];
+ RacaDAO -> Raca [style=dashed, label="«usa»"];
+ AnimalDAO -> Animal [style=dashed, label="«usa»"];
+ ClienteDAO -> ConnectionFactory [style=dashed, color="#2f855a"];
+ RacaDAO -> ConnectionFactory [style=dashed, color="#2f855a"];
+ AnimalDAO -> ConnectionFactory [style=dashed, color="#2f855a"];
+ RelatorioDAO -> ConnectionFactory [style=dashed, color="#2f855a"];
+ ClientePanel -> ClienteDAO [style=dashed, color="#6b46c1"];
+ RacaPanel -> RacaDAO [style=dashed, color="#6b46c1"];
+ AnimalPanel -> AnimalDAO [style=dashed, color="#6b46c1"];
+ ConsultaPanel -> AnimalDAO [style=dashed, color="#6b46c1"];
+ RelatorioPanel -> RelatorioDAO [style=dashed, color="#6b46c1"];
+ AnimalPanel -> ClienteDAO [style=dashed, color="#6b46c1"];
+ AnimalPanel -> RacaDAO [style=dashed, color="#6b46c1"];
+ MainFrame -> ClientePanel [arrowhead=diamond, dir=back, arrowtail=diamond, arrowhead=none, color="#6b46c1"];
+ MainFrame -> RacaPanel [arrowhead=diamond, dir=back, arrowtail=diamond, arrowhead=none, color="#6b46c1"];
+ MainFrame -> AnimalPanel [arrowhead=diamond, dir=back, arrowtail=diamond, arrowhead=none, color="#6b46c1"];
+ MainFrame -> ConsultaPanel [arrowhead=diamond, dir=back, arrowtail=diamond, arrowhead=none, color="#6b46c1"];
+ MainFrame -> RelatorioPanel [arrowhead=diamond, dir=back, arrowtail=diamond, arrowhead=none, color="#6b46c1"];
+}
